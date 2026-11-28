@@ -24,6 +24,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush python2.7 repo rsync schedtool squashfs-tools xsltproc zip zlib1g-dev openjdk-8-jdk
           sudo ln -sf /usr/bin/python2.7 /usr/bin/python
+          sudo update-java-alternatives -s java-1.8.0-openjdk-amd64 || true
 
       - name: 3. Configurar Git e Pastas
         run: |
@@ -56,6 +57,8 @@ jobs:
       - name: 6. Compilar a Resurrection Remix
         working-directory: /home/runner/android
         run: |
+          export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH
           export USE_CCACHE=1
           export CCACHE_EXEC=/usr/bin/ccache
           ccache -M 10G
@@ -70,6 +73,7 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
 
 
