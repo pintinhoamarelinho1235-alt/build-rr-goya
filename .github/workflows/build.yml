@@ -26,15 +26,15 @@ jobs:
 
       - name: 3. Configurar Git e Repo
         run: |
-          mkdir -p ~/bin ~/android
-          curl https://googleapis.com > ~/bin/repo
-          chmod a+x ~/bin/repo
-          echo "$HOME/bin" >> $GITHUB_PATH
+          mkdir -p /home/runner/bin /home/runner/android
+          curl https://googleapis.com > /home/runner/bin/repo
+          chmod a+x /home/runner/bin/repo
+          echo "/home/runner/bin" >> $GITHUB_PATH
           git config --global user.name "Builder"
           git config --global user.email "builder@github.com"
 
       - name: 4. Baixar Codigo Fonte Resurrection Remix (Oreo 8.1)
-        working-directory: ~/android
+        working-directory: /home/runner/android
         run: |
           repo init -u https://github.com -b oreo --depth=1
           mkdir -p .repo/local_manifests
@@ -42,7 +42,7 @@ jobs:
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
       - name: 5. Adaptar Device Tree para Resurrection Remix
-        working-directory: ~/android/device/samsung/goyawifi
+        working-directory: /home/runner/android/device/samsung/goyawifi
         run: |
           if [ -f lineage.mk ]; then mv lineage.mk rr.mk; fi
           if [ -f cm.mk ]; then mv cm.mk rr.mk; fi
@@ -52,7 +52,7 @@ jobs:
           sed -i 's|vendor/cm|vendor/rr|g' rr.mk 2>/dev/null || true
 
       - name: 6. Compilar a Resurrection Remix
-        working-directory: ~/android
+        working-directory: /home/runner/android
         run: |
           export USE_CCACHE=1
           export CCACHE_EXEC=/usr/bin/ccache
@@ -67,5 +67,5 @@ jobs:
         if: success()
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
-          files: ~/android/out/target/product/goyawifi/RR-*.zip
+          files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
 
