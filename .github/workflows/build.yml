@@ -22,7 +22,7 @@ jobs:
       - name: 2. Instalar Dependencias de Compilacao
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush python2.7 repo rsync schedtool squashfs-tools xsltproc zip zlib1g-dev openjdk-8-jdk
+          sudo apt-get install -y abootimg bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush python2.7 repo rsync schedtool squashfs-tools xsltproc zip zlib1g-dev openjdk-8-jdk
           sudo ln -sf /usr/bin/python2.7 /usr/bin/python
           sudo update-java-alternatives -s java-1.8.0-openjdk-amd64 || true
           sudo sed -i 's/TLSv1, TLSv1.1, //g' /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/security/java.security
@@ -45,7 +45,7 @@ jobs:
           cp $GITHUB_WORKSPACE/manifests/goya.xml .repo/local_manifests/
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
-      - name: 5. Adaptar Device Tree para Resurrection Remix
+      - name: 5. Adaptar Device Tree e Injetar Kernel Pre-Compilado
         working-directory: /home/runner/android/device/samsung/goyawifi
         run: |
           if [ -f lineage.mk ]; then mv lineage.mk rr.mk; fi
@@ -57,12 +57,15 @@ jobs:
           sed -i 's/^TARGET_GLOBAL_CFLAGS/#TARGET_GLOBAL_CFLAGS/g' BoardConfig*.mk 2>/dev/null || true
           sed -i 's/^TARGET_GLOBAL_CPPFLAGS/#TARGET_GLOBAL_CPPFLAGS/g' BoardConfig*.mk 2>/dev/null || true
           sed -i 's/^TARGET_PREBUILT_KERNEL/#TARGET_PREBUILT_KERNEL/g' BoardConfig*.mk 2>/dev/null || true
-          DEFCONF=$(ls /home/runner/android/kernel/samsung/goya/arch/arm/configs/*goya*defconfig /home/runner/android/kernel/samsung/goya/arch/arm/configs/*pxa*defconfig 2>/dev/null | head -n 1 | xargs -r basename)
-          echo "Defconfig detectado: $DEFCONF"
+          sed -i 's/^TARGET_KERNEL_SOURCE/#TARGET_KERNEL_SOURCE/g' BoardConfig*.mk 2>/dev/null || true
+          sed -i 's/^TARGET_KERNEL_CONFIG/#TARGET_KERNEL_CONFIG/g' BoardConfig*.mk 2>/dev/null || true
+          mkdir -p prebuilt
+          curl -L -A "Mozilla/5.0" "https://twrp.me" -o twrp.img
+          abootimg -x twrp.img
+          mv zImage prebuilt/kernel
           echo "" >> BoardConfig.mk
           echo "BOARD_KERNEL_IMAGE_NAME := zImage" >> BoardConfig.mk
-          echo "TARGET_KERNEL_SOURCE := kernel/samsung/goya" >> BoardConfig.mk
-          echo "TARGET_KERNEL_CONFIG := $DEFCONF" >> BoardConfig.mk
+          echo "TARGET_PREBUILT_KERNEL := device/samsung/goyawifi/prebuilt/kernel" >> BoardConfig.mk
 
       - name: 6. Compilar a Resurrection Remix
         working-directory: /home/runner/android
@@ -84,6 +87,7 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
 
 
