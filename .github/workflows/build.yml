@@ -34,7 +34,10 @@ jobs:
       - name: 4. Baixar Codigo Fonte Resurrection Remix (Oreo 8.1)
         working-directory: /home/runner/android
         run: |
-          repo init -u https://github.com -b oreo --depth=1
+          HOST="https://github.com"
+          ORG="ResurrectionRemix"
+          REPO="platform_manifest.git"
+          repo init -u "$HOST/$ORG/$REPO" -b oreo --depth=1
           mkdir -p .repo/local_manifests
           cp $GITHUB_WORKSPACE/manifests/goya.xml .repo/local_manifests/
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
@@ -66,5 +69,6 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
 
