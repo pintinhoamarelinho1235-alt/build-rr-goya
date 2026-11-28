@@ -22,16 +22,14 @@ jobs:
       - name: 2. Instalar Dependencias de Compilacao
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python-is-python3 openjdk-8-jdk
+          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush repo rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python-is-python3 openjdk-8-jdk
 
-      - name: 3. Configurar Git e Repo
+      - name: 3. Configurar Git e Pastas
         run: |
-          mkdir -p /home/runner/bin /home/runner/android
-          curl https://googleapis.com > /home/runner/bin/repo
-          chmod a+x /home/runner/bin/repo
-          echo "/home/runner/bin" >> $GITHUB_PATH
+          mkdir -p /home/runner/android
           git config --global user.name "Builder"
           git config --global user.email "builder@github.com"
+          git config --global color.ui false
 
       - name: 4. Baixar Codigo Fonte Resurrection Remix (Oreo 8.1)
         working-directory: /home/runner/android
@@ -68,4 +66,5 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
