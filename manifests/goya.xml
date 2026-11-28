@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Device Tree -->
+  <project path="device/samsung/goyawifi" name="ProjectT110/android_device_samsung_goyawifi" remote="github" revision="master" />
+
+  <!-- Vendor Blobs -->
+  <project path="vendor/samsung/goyawifi" name="ProjectT110/proprietary_vendor_samsung_goyawifi" remote="github" revision="master" />
+
+  <!-- Kernel -->
+  <project path="kernel/samsung/goya" name="T110-android/android_kernel_samsung_goya" remote="github" revision="master" />
+</manifest>
