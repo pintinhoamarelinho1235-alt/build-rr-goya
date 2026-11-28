@@ -22,7 +22,8 @@ jobs:
       - name: 2. Instalar Dependencias de Compilacao
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush repo rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python-is-python3 openjdk-8-jdk
+          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush python2.7 repo rsync schedtool squashfs-tools xsltproc zip zlib1g-dev openjdk-8-jdk
+          sudo ln -sf /usr/bin/python2.7 /usr/bin/python
 
       - name: 3. Configurar Git e Pastas
         run: |
@@ -69,6 +70,7 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
 
 
