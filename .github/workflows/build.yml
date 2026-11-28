@@ -53,6 +53,8 @@ jobs:
           sed -i 's/cm_/rr_/g' AndroidProducts.mk rr.mk 2>/dev/null || true
           sed -i 's|vendor/lineage|vendor/rr|g' rr.mk 2>/dev/null || true
           sed -i 's|vendor/cm|vendor/rr|g' rr.mk 2>/dev/null || true
+          sed -i 's/^TARGET_GLOBAL_CFLAGS/#TARGET_GLOBAL_CFLAGS/g' BoardConfig*.mk 2>/dev/null || true
+          sed -i 's/^TARGET_GLOBAL_CPPFLAGS/#TARGET_GLOBAL_CPPFLAGS/g' BoardConfig*.mk 2>/dev/null || true
 
       - name: 6. Compilar a Resurrection Remix
         working-directory: /home/runner/android
@@ -73,6 +75,7 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
 
 
