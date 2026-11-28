@@ -1,3 +1,4 @@
+
 name: Build Resurrection Remix Oreo
 
 on:
@@ -60,7 +61,7 @@ jobs:
           sed -i 's/^TARGET_KERNEL_SOURCE/#TARGET_KERNEL_SOURCE/g' BoardConfig*.mk 2>/dev/null || true
           sed -i 's/^TARGET_KERNEL_CONFIG/#TARGET_KERNEL_CONFIG/g' BoardConfig*.mk 2>/dev/null || true
           mkdir -p prebuilt
-          curl -L -A "Mozilla/5.0" "https://twrp.me" -o twrp.img
+          curl -L -e "https://twrp.me" -A "Mozilla/5.0" "https://twrp.me" -o twrp.img
           abootimg -x twrp.img
           mv zImage prebuilt/kernel
           echo "" >> BoardConfig.mk
@@ -87,6 +88,7 @@ jobs:
         with:
           tag_name: RR-Oreo-build-${{ github.run_number }}
           files: /home/runner/android/out/target/product/goyawifi/RR-*.zip
+
 
 
 
